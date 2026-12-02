@@ -1,0 +1,3 @@
+[main] /usr/bin/python3 /work/emotion-research/scripts/02_build_vectors.py --activations /work/emotion-research/results/01_activations --out /work/emotion-research/results/02_vectors --results-root /work/emotion-research/results --resume
+[skip] /work/emotion-research/results/02_vectors/emotion_vectors.npz is newer than all Stage-1 inputs (legacy run without a manifest; use --fresh to redo)
+[main] vectors finished in 0.0 min

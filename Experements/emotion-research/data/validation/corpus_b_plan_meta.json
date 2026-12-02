@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-11-16T10:35:05.926407+00:00",
+  "path": "/work/emotion-research/data/validation/validation_generated_plan.jsonl",
+  "n": 342,
+  "n_emotions": 171,
+  "n_per_emotion": 2,
+  "styles": {
+    "news": 49,
+    "first-person monologue": 69,
+    "third-person narrative": 65,
+    "diary": 83,
+    "dialogue": 76
+  },
+  "token_range": [
+    100,
+    200
+  ],
+  "note": "plan only; no API calls were made",
+  "api_base": "http://127.0.0.1:8000/v1",
+  "model": "qwen3-32b-fp8",
+  "n_emotions_planned": 171,
+  "min_tokens": 100,
+  "max_tokens": 200,
+  "seed": 20260202,
+  "dry_run": true
+}

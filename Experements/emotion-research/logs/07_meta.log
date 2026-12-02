@@ -1,0 +1,40 @@
+2026-11-16 10:35:27,778 INFO corpus: loaded tokenizer from /app/model (vocab 151643)
+2026-11-16 10:35:31,143 INFO prepare_corpora: command 'meta' finished in 6.5s
+{
+  "meta": "/work/emotion-research/data/validation/corpus_meta.json",
+  "counts": {
+    "neutral": 2000,
+    "goemotions_en": 740,
+    "goemotions_ru": 740,
+    "validation_generated": null
+  },
+  "all_checks_ok": true,
+  "checks": {
+    "neutral": {
+      "ok": true,
+      "n": 2000,
+      "n_errors": 0
+    },
+    "goemotions_en": {
+      "ok": true,
+      "n": 740,
+      "n_errors": 0
+    },
+    "goemotions_ru": {
+      "ok": true,
+      "n": 740,
+      "n_errors": 0
+    },
+    "validation_generated": {
+      "ok": true,
+      "n": null,
+      "n_errors": 0
+    }
+  },
+  "revisions": {
+    "wikipedia_ru": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "goemotions_en": "add492243ff905527e67aeb8b80c082af02207c3",
+    "goemotions_ru": "0323e396b62e5e34812e70e1a82604d25b43f9a0"
+  }
+}
+{"command": "meta", "finished_at": "2026-11-16T10:35:31.143817+00:00", "elapsed_seconds": 6.46}

@@ -1,0 +1,12 @@
+[main] /usr/bin/python3 /work/emotion-research/scripts/03_debias.py --vectors /work/emotion-research/results/02_vectors/emotion_vectors.npz --neutral-activations /work/emotion-research/results/04_corpora_activations/neutral.npz --out /work/emotion-research/results/03_debias --results-root /work/emotion-research/results --variance-threshold 0.5 --resume
+layer 0: k=27 explained=0.502 norm retained=0.779
+layer 8: k=1 explained=0.857 norm retained=0.982
+layer 16: k=1 explained=0.688 norm retained=0.997
+layer 24: k=1 explained=0.580 norm retained=0.995
+layer 32: k=4 explained=0.507 norm retained=0.978
+layer 40: k=3 explained=0.516 norm retained=0.984
+layer 48: k=4 explained=0.519 norm retained=0.977
+layer 56: k=19 explained=0.502 norm retained=0.938
+layer 63: k=7 explained=0.513 norm retained=0.915
+wrote /work/emotion-research/results/03_debias
+[main] debiasing finished in 3.8 min

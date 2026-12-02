@@ -1,0 +1,64 @@
+# Data configuration
+
+paths:
+  # The 205_200-story dataset (171 emotions x 100 topics x 12 stories, Russian).
+  stories: "/work/Dataset/emotion_dataset_generator/data_full/stories.jsonl"
+  rejected: "/work/Dataset/emotion_dataset_generator/data_full/rejected.jsonl"
+  emotions_meta: "/work/Dataset/emotion_dataset_generator/emotions.json"
+  topics_meta: "/work/Dataset/emotion_dataset_generator/topics.json"
+
+  results: "/work/emotion-research/results"
+  data: "/work/emotion-research/data"
+  reports: "/work/emotion-research/reports"
+
+dataset:
+  # TZ-style alias for paths.stories (dataset_path() prefers this).
+  path: "/work/Dataset/emotion_dataset_generator/data_full/stories.jsonl"
+  status_filter: "accepted"
+  expected_records: 205200
+  expected_emotions: 171
+  expected_topics: 100
+  expected_per_combination: 12
+  language: "ru"
+
+# Where stage outputs and stage checkpoints live.  Individual stages can be
+# redirected with `main.py --out-dir`; checkpoints live under
+# <results>/checkpoints/<stage>/.
+output:
+  directory: "/work/emotion-research/results"
+
+checkpoint:
+  enabled: true
+  save_every_batches: 10
+  keep_backup: true
+  store_processed_ids: true
+
+extraction:
+  # Residual-stream representations are taken AFTER each transformer block
+  # (i.e. hidden_states[l+1] of HF output_hidden_states).
+  pooling:
+    start_token: 50          # zero-based index of the first averaged token
+    end: "last"              # average through the final story token
+  sensitivity_start_token: 0 # comparison run (start at token 0)
+  max_length: 1024           # no story exceeds this (audited max = 282 tokens)
+  batch_size: 64
+  save_every_batches: 10
+  mode: "sums"               # sums | per_story
+  group_size: 2              # emotions per checkpoint group
+  per_story_part_size: 256   # stories per per_story shard
+  store_dtype: "float32"     # aggregation in float32 (final vectors float32)
+  per_story_dtype: "float16"
+  per_story_sample: 6000     # number of stories for which per-story vectors are kept
+
+neutral_corpus:
+  n_texts: 2000
+  target_tokens: [120, 220]
+  topic_source: "everyday neutral descriptions (weather, furniture, transport, procedures, nature)"
+  seed: 20260101
+
+validation_corpus:
+  n_contexts: 20
+  n_emotions: 171
+  texts_per_emotion: 2
+  styles: ["diary", "dialogue", "news", "third-person narrative", "first-person monologue"]
+  seed: 20260202

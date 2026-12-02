@@ -1,0 +1,12 @@
+{
+ "mode": "mvp",
+ "updated_at": "2026-11-11T10:40:58.331156+00:00",
+ "stats": {
+  "requests": 565,
+  "api_errors": 0,
+  "retries": 204,
+  "accepted": 1800,
+  "rejected": 279,
+  "combinations_processed": 361
+ }
+}

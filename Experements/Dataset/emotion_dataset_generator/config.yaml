@@ -1,0 +1,50 @@
+# OpenAI-compatible API configuration.
+base_url: "http://100.83.6.25:8000/v1"
+# Empty string -> auto-detect the first model id from GET {base_url}/models.
+model: ""
+
+# Generation parameters.
+temperature: 0.8
+top_p: 0.95
+max_tokens: 8192
+# How many stories to ask the model for in a single API request.
+stories_per_request: 12
+timeout: 300
+max_retries: 5
+retry_delay: 2.0   # seconds; doubles after each failed attempt
+concurrency: 4     # number of simultaneous combinations (keep low to avoid overloading)
+# lgbt progress-bar flag mode: rainbow, white, usa, rus, ita, deu, fra, jpn, ...
+progress_bar_mode: "rainbow"
+
+# Output directory (relative to the project root).
+output_directory: "data_full"
+
+# Run mode: "mvp" or "full".
+mode: "full"
+
+# Mode-specific dataset sizes. These mirror the original experiment structure:
+# full = 171 emotions x 100 topics x 12 stories; mvp = 12 x 30 x 5.
+mvp:
+  stories_per_combination: 5
+  emotions:
+    - happy
+    - sad
+    - angry
+    - afraid
+    - calm
+    - proud
+    - guilty
+    - loving
+    - nervous
+    - surprised
+    - inspired
+    - desperate
+  num_topics: 30
+
+full:
+  stories_per_combination: 12
+
+# Cheap local validation thresholds (no LLM calls).
+validation:
+  min_chars: 80
+  max_chars: 1200

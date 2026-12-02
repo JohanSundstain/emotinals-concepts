@@ -1,0 +1,3 @@
+[main] /usr/bin/python3 /work/emotion-research/scripts/15_collect_results.py
+wrote /work/emotion-research/reports/RESULTS_DUMP.md (91068 chars)
+[main] collect finished in 0.0 min

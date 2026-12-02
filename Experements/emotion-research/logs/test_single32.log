@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/1155 [00:00<?, ?it/s]Loading weights:   2%|▏         | 24/1155 [00:00<00:04, 238.23it/s]Loading weights:   6%|▋         | 73/1155 [00:00<00:02, 385.49it/s]Loading weights:  11%|█▏        | 130/1155 [00:00<00:02, 464.89it/s]Loading weights:  16%|█▌        | 186/1155 [00:00<00:01, 494.87it/s]Loading weights:  21%|██        | 242/1155 [00:00<00:01, 511.15it/s]Loading weights:  27%|██▋       | 310/1155 [00:00<00:01, 552.85it/s]Loading weights:  32%|███▏      | 366/1155 [00:00<00:01, 553.31it/s]Loading weights:  37%|███▋      | 422/1155 [00:00<00:01, 547.98it/s]Loading weights:  42%|████▏     | 487/1155 [00:00<00:01, 578.88it/s]Loading weights:  47%|████▋     | 545/1155 [00:01<00:01, 563.90it/s]Loading weights:  52%|█████▏    | 602/1155 [00:01<00:00, 564.53it/s]Loading weights:  57%|█████▋    | 664/1155 [00:01<00:00, 577.58it/s]Loading weights:  63%|██████▎   | 724/1155 [00:01<00:00, 572.09it/s]Loading weights:  68%|██████▊   | 782/1155 [00:01<00:00, 545.90it/s]Loading weights:  72%|███████▏  | 837/1155 [00:01<00:00, 540.50it/s]Loading weights:  78%|███████▊  | 904/1155 [00:01<00:00, 567.69it/s]Loading weights: 100%|██████████| 1155/1155 [00:01<00:00, 654.15it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+load 2.5s
+devmap counts: Counter({0: 54, 'cpu': 14})
+first/last: [('model.embed_tokens', 0), ('model.layers.0', 0)] [('model.rotary_emb', 'cpu'), ('lm_head', 'cpu')]
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 589.53it/s]
+THROUGHPUT: 27671 tokens 13.62s -> 2032 tok/s (bs=32)
+peak VRAM: {0: 29.0}
+EXIT=0

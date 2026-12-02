@@ -1,0 +1,769 @@
+{
+  "generated_at": "2026-11-16T10:35:30.863008+00:00",
+  "project": "emotion-research",
+  "stage": "0b/3/4 corpora",
+  "git_revision": null,
+  "files": {
+    "neutral": {
+      "path": "data/neutral/neutral.jsonl",
+      "exists": true,
+      "bytes": 1439435,
+      "sha256": "b64d3259c3da654f9e59da094f6646a72c30c2c2f444350841c5c50efd93be44",
+      "format": "jsonl",
+      "schema": [
+        "id",
+        "text",
+        "source"
+      ],
+      "n_records": 2000,
+      "n_tokens": {
+        "n": 2000,
+        "min": 60,
+        "max": 260,
+        "mean": 128.33,
+        "median": 120.0,
+        "std": 43.03,
+        "p05": 74.0,
+        "p25": 94.0,
+        "p75": 157.0,
+        "p95": 210.0,
+        "histogram_20": {
+          "60": 199,
+          "80": 426,
+          "100": 368,
+          "120": 297,
+          "140": 235,
+          "160": 196,
+          "180": 139,
+          "200": 66,
+          "220": 38,
+          "240": 35,
+          "260": 1
+        }
+      }
+    },
+    "neutral_stats": {
+      "path": "data/neutral/neutral_stats.json",
+      "exists": true,
+      "sha256": "91c48a2caac68eab3839dc44d1dded72b40c51bb64b10dbea694bdedc0e8bc61"
+    },
+    "goemotions_en": {
+      "path": "data/validation/goemotions_en.jsonl",
+      "exists": true,
+      "bytes": 166605,
+      "sha256": "bb49585f310f4b327370fc3981f79b53e4d6bf73b535a60bfd22ce3cac25ea0e",
+      "format": "jsonl",
+      "schema": [
+        "id",
+        "text",
+        "labels",
+        "source"
+      ],
+      "n_records": 740
+    },
+    "goemotions_ru": {
+      "path": "data/validation/goemotions_ru.jsonl",
+      "exists": true,
+      "bytes": 202849,
+      "sha256": "e35aefb376860fa434bfdac3fd0b8fdf33ba517c6af6f87ca235e2239a4f3eb4",
+      "format": "jsonl",
+      "schema": [
+        "id",
+        "text",
+        "labels",
+        "source"
+      ],
+      "n_records": 740
+    },
+    "validation_generated": {
+      "path": "data/validation/validation_generated.jsonl",
+      "exists": false,
+      "bytes": 0,
+      "sha256": null,
+      "format": "jsonl",
+      "schema": [
+        "id",
+        "emotion",
+        "style",
+        "text"
+      ]
+    },
+    "validation_generated_plan": {
+      "path": "data/validation/validation_generated_plan.jsonl",
+      "exists": true,
+      "bytes": 930417,
+      "sha256": "6760f2eee942e318e42133a5477cc3b9e2cf304139ef8f53274841b19415b84e",
+      "format": "jsonl",
+      "schema": [
+        "id",
+        "emotion",
+        "style",
+        "messages"
+      ],
+      "n_records": 342
+    },
+    "neutral_plan": {
+      "path": "data/neutral/neutral_plan.jsonl",
+      "exists": true,
+      "bytes": 3386484,
+      "sha256": "0d4a315c06a032e4253aa360577362bf5cdb5d03cc0b35f097d40006fb416e1f",
+      "format": "jsonl",
+      "n_records": 2000
+    },
+    "prompt_templates_generation": {
+      "path": "src/data/prompts/generation_prompts.json",
+      "exists": true,
+      "bytes": 9127,
+      "sha256": "a6cfbd70e909a805b90b7a575cfc6b459233be026afb582726a72002197488cd",
+      "format": "json"
+    },
+    "prompt_templates_neutral": {
+      "path": "src/data/prompts/neutral_prompts.json",
+      "exists": true,
+      "bytes": 7407,
+      "sha256": "5e71dddfd061450b2799bc3024a3a6357b3299a462f0ba89458275c92591ce36",
+      "format": "json"
+    }
+  },
+  "sources": {
+    "wikipedia_ru": {
+      "kind": "human, encyclopedic",
+      "repo": "wikimedia/wikipedia",
+      "config": "20231101.ru",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "homepage": "https://ru.wikipedia.org",
+      "license": "cc-by-sa-3.0 + gfdl (dataset card); Wikipedia text is additionally available under CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, Russian Wikipedia",
+      "sampling": "parquet row groups fetched with HTTP range requests (no full shard download)",
+      "downloaded_at": "2026-11-16T10:33:32.081377+00:00",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    "goemotions_en": {
+      "kind": "human, Reddit comments (English)",
+      "repo": "google-research-datasets/go_emotions",
+      "config": "simplified",
+      "url": "https://huggingface.co/datasets/google-research-datasets/go_emotions",
+      "paper": "Demszky et al., GoEmotions: A Dataset of Fine-Grained Emotions (ACL 2020)",
+      "license": "apache-2.0",
+      "splits_used": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "downloaded_at": "2026-11-16T10:33:47.721447+00:00",
+      "revision": "add492243ff905527e67aeb8b80c082af02207c3"
+    },
+    "goemotions_ru": {
+      "kind": "machine translation of human-labelled Reddit comments (Russian)",
+      "repo": "seara/ru_go_emotions",
+      "config": "simplified",
+      "url": "https://huggingface.co/datasets/seara/ru_go_emotions",
+      "license": "mit (translation); original GoEmotions apache-2.0",
+      "splits_used": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "translation_field": "ru_text",
+      "downloaded_at": "2026-11-16T10:33:52.025715+00:00",
+      "revision": "0323e396b62e5e34812e70e1a82604d25b43f9a0"
+    },
+    "validation_generated": {
+      "kind": "synthetic, generated by the model under study",
+      "model": "Qwen/Qwen3-32B-FP8",
+      "api": "OpenAI-compatible /v1/chat/completions",
+      "license": "model outputs; Qwen3-32B-FP8 is apache-2.0",
+      "note": "same model that produced the 205,200-story training corpus -> not an independent human annotation",
+      "downloaded_at": "2026-11-16T10:35:30.862998+00:00"
+    }
+  },
+  "counts": {
+    "neutral": 2000,
+    "goemotions_en": 740,
+    "goemotions_ru": 740,
+    "validation_generated": null
+  },
+  "corpus_stats": {
+    "neutral": {
+      "generated_at": "2026-11-16T10:33:32.081377+00:00",
+      "elapsed_seconds": 50.13,
+      "n": 2000,
+      "n_requested": 2000,
+      "target_per_category": 500,
+      "counts": {
+        "geography": 1553,
+        "general": 343,
+        "nature": 433,
+        "technology": 406,
+        "procedure": 108
+      },
+      "articles_scanned": 3113,
+      "articles_fetched": 7000,
+      "articles_used": 1737,
+      "batches_used": 1,
+      "paragraphs": 7341,
+      "candidates": 6928,
+      "candidates_rejected": 4071,
+      "chunks_accepted": 2843,
+      "duplicates": 14,
+      "general_pool_size": 343,
+      "rejected_by_reason": {
+        "emotion_word": 2372,
+        "digits": 1100,
+        "many_quotes": 263,
+        "article_unusable": 367,
+        "many_parentheses": 97,
+        "table": 3,
+        "markup": 7,
+        "punctuation": 42,
+        "not_russian": 111,
+        "artifacts": 60,
+        "duplicate": 14,
+        "too_many_abbrev": 15,
+        "token_length": 1
+      },
+      "tokens": {
+        "n": 2843,
+        "min": 60,
+        "max": 260,
+        "mean": 128.23,
+        "median": 120.0,
+        "std": 43.1,
+        "p05": 74.0,
+        "p25": 94.0,
+        "p75": 156.0,
+        "p95": 211.0,
+        "histogram_20": {
+          "60": 280,
+          "80": 613,
+          "100": 523,
+          "120": 421,
+          "140": 340,
+          "160": 269,
+          "180": 191,
+          "200": 100,
+          "220": 56,
+          "240": 48,
+          "260": 2
+        }
+      },
+      "chars": {
+        "n": 2843,
+        "min": 129,
+        "max": 849,
+        "mean": 345.28,
+        "median": 316.0
+      },
+      "seed": 20260101,
+      "filters": {
+        "emotion_stems": "443 unique Russian stems of 171 emotions (substring match)",
+        "token_range": [
+          60,
+          260
+        ],
+        "target_token_range": [
+          120,
+          220
+        ],
+        "max_per_article": 2,
+        "categories": [
+          "technology",
+          "nature",
+          "geography",
+          "procedure"
+        ],
+        "dedup": "sha1 of lower-cased alphanumeric-only text",
+        "punctuation": "no '!' or '?' allowed",
+        "script": "cyrillic share >= 0.80, latin share <= 0.22, digit share <= 0.04"
+      },
+      "final_by_source": {
+        "wikipedia_ru:geography": 1053,
+        "wikipedia_ru:nature": 433,
+        "wikipedia_ru:technology": 406,
+        "wikipedia_ru:procedure": 108
+      },
+      "source": "wikipedia_ru",
+      "repo": "wikimedia/wikipedia",
+      "config": "20231101.ru",
+      "out_path": "/work/emotion-research/data/neutral/neutral.jsonl",
+      "stats_path": "/work/emotion-research/data/neutral/neutral_stats.json",
+      "shards": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "row_groups": {
+        "primary": [
+          0
+        ],
+        "extra": [
+          46,
+          92
+        ]
+      },
+      "tokenizer": "/app/model",
+      "n_written": 2000
+    },
+    "goemotions_en": {
+      "generated_at": "2026-11-16T10:33:47.721447+00:00",
+      "language": "en",
+      "repo": "google-research-datasets/go_emotions",
+      "splits_used": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "n": 740,
+      "n_requested": 740,
+      "n_per_emotion_target": 20,
+      "n_neutral_target": 200,
+      "n_labeled": 540,
+      "n_neutral": 200,
+      "rows_scanned": 54263,
+      "rows_kept": 41218,
+      "rows_rejected": {
+        "multi_label": 8362,
+        "text_quality": 4592,
+        "duplicate_text": 91
+      },
+      "untranslated_rows": 0,
+      "label_counts": {
+        "disappointment": 20,
+        "disgust": 20,
+        "optimism": 20,
+        "confusion": 20,
+        "realization": 20,
+        "desire": 20,
+        "curiosity": 20,
+        "nervousness": 20,
+        "embarrassment": 20,
+        "amusement": 20,
+        "caring": 20,
+        "love": 20,
+        "surprise": 20,
+        "gratitude": 20,
+        "pride": 20,
+        "admiration": 20,
+        "sadness": 20,
+        "annoyance": 20,
+        "grief": 20,
+        "approval": 20,
+        "relief": 20,
+        "fear": 20,
+        "joy": 20,
+        "anger": 20,
+        "remorse": 20,
+        "excitement": 20,
+        "disapproval": 20
+      },
+      "neutral_by_split": {
+        "test": 22,
+        "train": 164,
+        "validation": 14
+      },
+      "label_counts_by_split": {
+        "test": 71,
+        "train": 591,
+        "validation": 78
+      },
+      "deficits": {},
+      "available_per_label": {
+        "admiration": 2955,
+        "amusement": 1843,
+        "anger": 1087,
+        "annoyance": 1723,
+        "approval": 2207,
+        "caring": 756,
+        "confusion": 1013,
+        "curiosity": 1623,
+        "desire": 481,
+        "disappointment": 863,
+        "disapproval": 1726,
+        "disgust": 586,
+        "embarrassment": 233,
+        "excitement": 530,
+        "fear": 515,
+        "gratitude": 2014,
+        "grief": 46,
+        "joy": 947,
+        "love": 1509,
+        "nervousness": 98,
+        "optimism": 1041,
+        "pride": 64,
+        "realization": 735,
+        "relief": 100,
+        "remorse": 417,
+        "sadness": 910,
+        "surprise": 833
+      },
+      "available_neutral": 14363,
+      "text_length_chars": {
+        "n": 740,
+        "min": 20,
+        "max": 174,
+        "mean": 74.16,
+        "median": 71.0
+      },
+      "seed": 20260202,
+      "elapsed_seconds": 5.85,
+      "filters": {
+        "text_chars": [
+          20,
+          700
+        ],
+        "single_label_only": true,
+        "label_names": [
+          "admiration",
+          "amusement",
+          "anger",
+          "annoyance",
+          "approval",
+          "caring",
+          "confusion",
+          "curiosity",
+          "desire",
+          "disappointment",
+          "disapproval",
+          "disgust",
+          "embarrassment",
+          "excitement",
+          "fear",
+          "gratitude",
+          "grief",
+          "joy",
+          "love",
+          "nervousness",
+          "optimism",
+          "pride",
+          "realization",
+          "relief",
+          "remorse",
+          "sadness",
+          "surprise",
+          "neutral"
+        ],
+        "neutral_label": "neutral",
+        "empty_labels_meaning": "neutral (no emotion label) examples"
+      },
+      "out_path": "/work/emotion-research/data/validation/goemotions_en.jsonl",
+      "stats_path": "/work/emotion-research/data/validation/goemotions_en_stats.json"
+    },
+    "goemotions_ru": {
+      "generated_at": "2026-11-16T10:33:52.025715+00:00",
+      "language": "ru",
+      "repo": "seara/ru_go_emotions",
+      "splits_used": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "n": 740,
+      "n_requested": 740,
+      "n_per_emotion_target": 20,
+      "n_neutral_target": 200,
+      "n_labeled": 540,
+      "n_neutral": 200,
+      "rows_scanned": 54263,
+      "rows_kept": 41287,
+      "rows_rejected": {
+        "multi_label": 8388,
+        "text_quality": 4410,
+        "untranslated": 14,
+        "duplicate_text": 164
+      },
+      "untranslated_rows": 14,
+      "label_counts": {
+        "gratitude": 20,
+        "sadness": 20,
+        "pride": 20,
+        "optimism": 20,
+        "curiosity": 20,
+        "disapproval": 20,
+        "disgust": 20,
+        "desire": 20,
+        "excitement": 20,
+        "embarrassment": 20,
+        "joy": 20,
+        "caring": 20,
+        "grief": 20,
+        "amusement": 20,
+        "approval": 20,
+        "anger": 20,
+        "confusion": 20,
+        "remorse": 20,
+        "admiration": 20,
+        "relief": 20,
+        "surprise": 20,
+        "disappointment": 20,
+        "fear": 20,
+        "nervousness": 20,
+        "realization": 20,
+        "annoyance": 20,
+        "love": 20
+      },
+      "neutral_by_split": {
+        "train": 170,
+        "test": 16,
+        "validation": 14
+      },
+      "label_counts_by_split": {
+        "train": 605,
+        "validation": 66,
+        "test": 69
+      },
+      "deficits": {},
+      "available_per_label": {
+        "admiration": 2983,
+        "amusement": 1866,
+        "anger": 1083,
+        "annoyance": 1727,
+        "approval": 2200,
+        "caring": 775,
+        "confusion": 1012,
+        "curiosity": 1594,
+        "desire": 485,
+        "disappointment": 866,
+        "disapproval": 1725,
+        "disgust": 590,
+        "embarrassment": 232,
+        "excitement": 539,
+        "fear": 492,
+        "gratitude": 1996,
+        "grief": 46,
+        "joy": 964,
+        "love": 1551,
+        "nervousness": 97,
+        "optimism": 1049,
+        "pride": 61,
+        "realization": 733,
+        "relief": 100,
+        "remorse": 422,
+        "sadness": 926,
+        "surprise": 832
+      },
+      "available_neutral": 14341,
+      "text_length_chars": {
+        "n": 740,
+        "min": 20,
+        "max": 217,
+        "mean": 77.81,
+        "median": 74.0
+      },
+      "seed": 20260202,
+      "elapsed_seconds": 4.3,
+      "filters": {
+        "text_chars": [
+          20,
+          700
+        ],
+        "single_label_only": true,
+        "label_names": [
+          "admiration",
+          "amusement",
+          "anger",
+          "annoyance",
+          "approval",
+          "caring",
+          "confusion",
+          "curiosity",
+          "desire",
+          "disappointment",
+          "disapproval",
+          "disgust",
+          "embarrassment",
+          "excitement",
+          "fear",
+          "gratitude",
+          "grief",
+          "joy",
+          "love",
+          "nervousness",
+          "optimism",
+          "pride",
+          "realization",
+          "relief",
+          "remorse",
+          "sadness",
+          "surprise",
+          "neutral"
+        ],
+        "neutral_label": "neutral",
+        "empty_labels_meaning": "neutral (no emotion label) examples"
+      },
+      "out_path": "/work/emotion-research/data/validation/goemotions_ru.jsonl",
+      "stats_path": "/work/emotion-research/data/validation/goemotions_ru_stats.json"
+    },
+    "validation_generated_plan": {
+      "generated_at": "2026-11-16T10:35:05.926407+00:00",
+      "path": "/work/emotion-research/data/validation/validation_generated_plan.jsonl",
+      "n": 342,
+      "n_emotions": 171,
+      "n_per_emotion": 2,
+      "styles": {
+        "news": 49,
+        "first-person monologue": 69,
+        "third-person narrative": 65,
+        "diary": 83,
+        "dialogue": 76
+      },
+      "token_range": [
+        100,
+        200
+      ],
+      "note": "plan only; no API calls were made",
+      "api_base": "http://127.0.0.1:8000/v1",
+      "model": "qwen3-32b-fp8",
+      "n_emotions_planned": 171,
+      "min_tokens": 100,
+      "max_tokens": 200,
+      "seed": 20260202,
+      "dry_run": true
+    },
+    "validation_generated": null
+  },
+  "methodology": {
+    "neutral": "Russian Wikipedia (wikimedia/wikipedia, 20231101.ru) parquet row groups read over HTTP range requests; articles split into paragraphs, paragraphs packed into whole-sentence fragments of 60-260 Qwen3 tokens (preferential 120-220); fragments filtered for the absence of all 443 Russian emotion stems of the 171 emotions (substring match, same rule as Dataset/emotion_dataset_generator/validator.py), absence of English emotion labels, no '!'/'?', Cyrillic share >= 0.80, Latin <= 0.22, digits <= 0.04; max 2 fragments per article; duplicates removed by sha1 of lower-cased alphanumeric-only text; target category balance: technology / nature / geography / procedure.",
+    "goemotions": "Balanced deterministic sample of GoEmotions simplified (single-label examples only): 20 examples per each of 27 emotions + 200 neutral (label 'neutral', stored with an empty labels list) = 740 per language; texts kept in 20-700 characters; Russian rows rejected if the translation is missing, identical to the English original, or has < 70% Cyrillic letters; same seed for both languages.",
+    "validation_generated": "Plan: 171 emotions x 2 texts, styles sampled without replacement from 5 styles (diary, dialogue, news, third-person narrative, first-person monologue), random neutral topic per item; 100-200 Qwen3 token target (accept window 80-320). Generation goes through the OpenAI-compatible endpoint of the model under study (config/model.yaml -> api.base_url, default http://127.0.0.1:8000/v1) with thinking disabled, 3 attempts per item and post-checks (target emotion stems must not occur). Not yet generated in Stage 0b: API is started by the Lead."
+  },
+  "checks": {
+    "neutral": {
+      "path_kind": "neutral",
+      "n": 2000,
+      "tokens": {
+        "n": 2000,
+        "min": 60,
+        "max": 260,
+        "mean": 128.33,
+        "median": 120.0,
+        "std": 43.03,
+        "p05": 74.0,
+        "p25": 94.0,
+        "p75": 157.0,
+        "p95": 210.0,
+        "histogram_20": {
+          "60": 199,
+          "80": 426,
+          "100": 368,
+          "120": 297,
+          "140": 235,
+          "160": 196,
+          "180": 139,
+          "200": 66,
+          "220": 38,
+          "240": 35,
+          "260": 1
+        }
+      },
+      "n_errors": 0,
+      "errors_sample": [],
+      "duplicate_texts": 0,
+      "emotion_free": true,
+      "ok": true
+    },
+    "goemotions_en": {
+      "path_kind": "goemotions_en",
+      "n": 740,
+      "n_labeled": 540,
+      "n_neutral": 200,
+      "label_counts": {
+        "admiration": 20,
+        "amusement": 20,
+        "anger": 20,
+        "annoyance": 20,
+        "approval": 20,
+        "caring": 20,
+        "confusion": 20,
+        "curiosity": 20,
+        "desire": 20,
+        "disappointment": 20,
+        "disapproval": 20,
+        "disgust": 20,
+        "embarrassment": 20,
+        "excitement": 20,
+        "fear": 20,
+        "gratitude": 20,
+        "grief": 20,
+        "joy": 20,
+        "love": 20,
+        "nervousness": 20,
+        "optimism": 20,
+        "pride": 20,
+        "realization": 20,
+        "relief": 20,
+        "remorse": 20,
+        "sadness": 20,
+        "surprise": 20
+      },
+      "min_label_count": 20,
+      "n_errors": 0,
+      "errors_sample": [],
+      "duplicate_texts": 0,
+      "ok": true
+    },
+    "goemotions_ru": {
+      "path_kind": "goemotions_ru",
+      "n": 740,
+      "n_labeled": 540,
+      "n_neutral": 200,
+      "label_counts": {
+        "admiration": 20,
+        "amusement": 20,
+        "anger": 20,
+        "annoyance": 20,
+        "approval": 20,
+        "caring": 20,
+        "confusion": 20,
+        "curiosity": 20,
+        "desire": 20,
+        "disappointment": 20,
+        "disapproval": 20,
+        "disgust": 20,
+        "embarrassment": 20,
+        "excitement": 20,
+        "fear": 20,
+        "gratitude": 20,
+        "grief": 20,
+        "joy": 20,
+        "love": 20,
+        "nervousness": 20,
+        "optimism": 20,
+        "pride": 20,
+        "realization": 20,
+        "relief": 20,
+        "remorse": 20,
+        "sadness": 20,
+        "surprise": 20
+      },
+      "min_label_count": 20,
+      "n_errors": 0,
+      "errors_sample": [],
+      "duplicate_texts": 0,
+      "ok": true
+    },
+    "validation_generated": {
+      "ok": true,
+      "status": "pending",
+      "note": "API not started yet: plan is written, generation is run by the Lead",
+      "plan_path": "data/validation/validation_generated_plan.jsonl",
+      "plan_records": 342
+    }
+  },
+  "notes": [
+    "GoEmotions consists of Reddit comments: short, informal, sometimes sarcastic, and the English and Russian files are the same underlying items (the RU file is a machine translation of the EN file), so the two validation sets are not independent.",
+    "The generated validation corpus (B) is produced by Qwen3-32B-FP8 itself, i.e. by the same model that generated the 205,200-story training corpus: it measures model-internal consistency/generalisation, not agreement with independent human annotators.",
+    "The neutral corpus is filtered with the project's Russian emotion stems (443 unique stems, substring matching). This rule is deliberately conservative: it removes some otherwise neutral fragments (e.g. words containing the stem of another emotion), so the fragment count per scanned article is lower than a semantic classifier would give.",
+    "Neutral corpus lengths are Qwen3 tokens counted without special tokens; the emotion stories use the same tokenizer, so lengths are comparable.",
+    "Wikipedia text is licensed CC BY-SA/GFDL; GoEmotions Apache-2.0; ru_go_emotions MIT. The corpus files are research artifacts, not for redistribution without attribution."
+  ],
+  "revisions": {
+    "wikipedia_ru": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "goemotions_en": "add492243ff905527e67aeb8b80c082af02207c3",
+    "goemotions_ru": "0323e396b62e5e34812e70e1a82604d25b43f9a0"
+  },
+  "all_checks_ok": true
+}

@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/1155 [00:00<?, ?it/s]Loading weights:   3%|▎         | 32/1155 [00:00<00:03, 319.18it/s]Loading weights:   7%|▋         | 78/1155 [00:00<00:02, 380.67it/s]Loading weights:  11%|█▏        | 130/1155 [00:00<00:02, 442.11it/s]Loading weights:  15%|█▌        | 179/1155 [00:00<00:02, 458.63it/s]Loading weights:  21%|██        | 238/1155 [00:00<00:01, 483.80it/s]Loading weights:  25%|██▌       | 294/1155 [00:00<00:01, 501.50it/s]Loading weights:  30%|██▉       | 346/1155 [00:00<00:01, 503.19it/s]Loading weights:  35%|███▌      | 410/1155 [00:00<00:01, 541.99it/s]Loading weights:  40%|████      | 465/1155 [00:00<00:01, 534.64it/s]Loading weights:  45%|████▍     | 519/1155 [00:01<00:01, 519.61it/s]Loading weights:  50%|█████     | 580/1155 [00:01<00:01, 526.05it/s]Loading weights:  55%|█████▌    | 638/1155 [00:01<00:00, 530.10it/s]Loading weights:  60%|██████    | 698/1155 [00:01<00:00, 547.48it/s]Loading weights:  65%|██████▌   | 755/1155 [00:01<00:00, 551.43it/s]Loading weights:  70%|███████   | 814/1155 [00:01<00:00, 557.12it/s]Loading weights:  75%|███████▌  | 870/1155 [00:01<00:00, 549.68it/s]Loading weights: 100%|██████████| 1155/1155 [00:01<00:00, 662.40it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+load 2.5s
+devmap counts: Counter({0: 51, 'cpu': 17})
+first/last: [('model.embed_tokens', 0), ('model.layers.0', 0)] [('model.rotary_emb', 'cpu'), ('lm_head', 'cpu')]
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 687.85it/s]
+[W1116 10:14:50.664064324 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4221566976 bytes (free: 3346464768, total: 33670758400).
+[W1116 10:14:50.664157361 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4221566976 bytes (free: 3346464768, total: 33670758400).
+Traceback (most recent call last):
+  File "/work/emotion-research/scripts/test_single_gpu_extract.py", line 41, in <module>
+    extract_pooled_batch(model, tok, chunk, 64)
+  File "/work/emotion-research/src/extraction/activations.py", line 52, in extract_pooled_batch
+    model(input_ids=input_ids, attention_mask=attn, use_cache=False)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 482, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.93 GiB. GPU 0 has a total capacity of 31.36 GiB of which 3.12 GiB is free. Including non-PyTorch memory, this process has 28.22 GiB memory in use. Of the allocated memory 25.77 GiB is allocated by PyTorch, and 1.54 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+EXIT=1

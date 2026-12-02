@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-11-16T10:33:32.081377+00:00",
+  "elapsed_seconds": 50.13,
+  "n": 2000,
+  "n_requested": 2000,
+  "target_per_category": 500,
+  "counts": {
+    "geography": 1553,
+    "general": 343,
+    "nature": 433,
+    "technology": 406,
+    "procedure": 108
+  },
+  "articles_scanned": 3113,
+  "articles_fetched": 7000,
+  "articles_used": 1737,
+  "batches_used": 1,
+  "paragraphs": 7341,
+  "candidates": 6928,
+  "candidates_rejected": 4071,
+  "chunks_accepted": 2843,
+  "duplicates": 14,
+  "general_pool_size": 343,
+  "rejected_by_reason": {
+    "emotion_word": 2372,
+    "digits": 1100,
+    "many_quotes": 263,
+    "article_unusable": 367,
+    "many_parentheses": 97,
+    "table": 3,
+    "markup": 7,
+    "punctuation": 42,
+    "not_russian": 111,
+    "artifacts": 60,
+    "duplicate": 14,
+    "too_many_abbrev": 15,
+    "token_length": 1
+  },
+  "tokens": {
+    "n": 2843,
+    "min": 60,
+    "max": 260,
+    "mean": 128.23,
+    "median": 120.0,
+    "std": 43.1,
+    "p05": 74.0,
+    "p25": 94.0,
+    "p75": 156.0,
+    "p95": 211.0,
+    "histogram_20": {
+      "60": 280,
+      "80": 613,
+      "100": 523,
+      "120": 421,
+      "140": 340,
+      "160": 269,
+      "180": 191,
+      "200": 100,
+      "220": 56,
+      "240": 48,
+      "260": 2
+    }
+  },
+  "chars": {
+    "n": 2843,
+    "min": 129,
+    "max": 849,
+    "mean": 345.28,
+    "median": 316.0
+  },
+  "seed": 20260101,
+  "filters": {
+    "emotion_stems": "443 unique Russian stems of 171 emotions (substring match)",
+    "token_range": [
+      60,
+      260
+    ],
+    "target_token_range": [
+      120,
+      220
+    ],
+    "max_per_article": 2,
+    "categories": [
+      "technology",
+      "nature",
+      "geography",
+      "procedure"
+    ],
+    "dedup": "sha1 of lower-cased alphanumeric-only text",
+    "punctuation": "no '!' or '?' allowed",
+    "script": "cyrillic share >= 0.80, latin share <= 0.22, digit share <= 0.04"
+  },
+  "final_by_source": {
+    "wikipedia_ru:geography": 1053,
+    "wikipedia_ru:nature": 433,
+    "wikipedia_ru:technology": 406,
+    "wikipedia_ru:procedure": 108
+  },
+  "source": "wikipedia_ru",
+  "repo": "wikimedia/wikipedia",
+  "config": "20231101.ru",
+  "out_path": "/work/emotion-research/data/neutral/neutral.jsonl",
+  "stats_path": "/work/emotion-research/data/neutral/neutral_stats.json",
+  "shards": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18
+  ],
+  "row_groups": {
+    "primary": [
+      0
+    ],
+    "extra": [
+      46,
+      92
+    ]
+  },
+  "tokenizer": "/app/model",
+  "n_written": 2000
+}

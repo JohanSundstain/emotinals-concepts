@@ -1,0 +1,10 @@
+[main] /usr/bin/python3 /work/emotion-research/scripts/04_validation.py --out /work/emotion-research/results/04_validation --results-root /work/emotion-research/results --vectors /work/emotion-research/results/03_debias/vectors_debiased.npz
+[04] corpora: ['goemotions_ru', 'goemotions_en']
+vectors (171, 64, 5120)
+neutral texts: 2000
+goemotions_ru: 740 texts, 460 with mapped labels
+goemotions_en: 740 texts, 460 with mapped labels
+/work/emotion-research/scripts/04_validation.py:298: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend()
+wrote /work/emotion-research/results/04_validation
+[main] validation finished in 1.6 min

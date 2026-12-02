@@ -1,0 +1,13 @@
+2026-11-16 10:33:41,867 INFO prepare_corpora: goemotions en: sampling 20 per emotion + 200 neutral
+2026-11-16 10:33:45,004 INFO corpus: goemotions en: simplified/train-00000-of-00001.parquet -> 43410 rows
+2026-11-16 10:33:46,190 INFO corpus: goemotions en: simplified/validation-00000-of-00001.parquet -> 5426 rows
+2026-11-16 10:33:47,688 INFO corpus: goemotions en: simplified/test-00000-of-00001.parquet -> 5427 rows
+2026-11-16 10:33:47,728 INFO prepare_corpora: goemotions en: 740 records -> /work/emotion-research/data/validation/goemotions_en.jsonl
+2026-11-16 10:33:47,728 INFO prepare_corpora: goemotions ru: sampling 20 per emotion + 200 neutral
+2026-11-16 10:33:49,478 INFO corpus: goemotions ru: simplified/train-00000-of-00001-46692d7e0c0147a4.parquet -> 43410 rows
+2026-11-16 10:33:50,980 INFO corpus: goemotions ru: simplified/validation-00000-of-00001-9e6cdf9c1f2a20a4.parquet -> 5426 rows
+2026-11-16 10:33:51,951 INFO corpus: goemotions ru: simplified/test-00000-of-00001-0acb4be83ca6567e.parquet -> 5427 rows
+2026-11-16 10:33:52,033 INFO prepare_corpora: goemotions ru: 740 records -> /work/emotion-research/data/validation/goemotions_ru.jsonl
+2026-11-16 10:33:52,033 INFO prepare_corpora: command 'goemotions' finished in 10.2s
+{"command": "goemotions", "finished_at": "2026-11-16T10:33:52.033965+00:00", "elapsed_seconds": 10.18}
+EXIT=0

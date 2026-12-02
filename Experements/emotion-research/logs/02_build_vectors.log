@@ -1,0 +1,3 @@
+partial dirs: ['/work/emotion-research/results/01_activations/partial/shard0', '/work/emotion-research/results/01_activations/partial/shard1']
+emotions=171 sums_50=(171, 64, 5120) counts range=(1190,1200)
+wrote /work/emotion-research/results/02_vectors

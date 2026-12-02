@@ -1,0 +1,20 @@
+2026-11-16 10:35:05,926 INFO prepare_corpora: command 'generated' finished in 0.0s
+{
+  "dry_run": true,
+  "plan_out": "/work/emotion-research/data/validation/validation_generated_plan.jsonl",
+  "n": 342,
+  "n_emotions": 171,
+  "styles": {
+    "news": 49,
+    "first-person monologue": 69,
+    "third-person narrative": 65,
+    "diary": 83,
+    "dialogue": 76
+  },
+  "token_range": [
+    100,
+    200
+  ],
+  "note": "no API calls were made; run without --dry-run when the API is up"
+}
+{"command": "generated", "finished_at": "2026-11-16T10:35:05.926821+00:00", "elapsed_seconds": 0.04}

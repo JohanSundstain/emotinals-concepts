@@ -1,0 +1,25 @@
+{
+  "n_records_parsed": 205200,
+  "n_invalid_records": 0,
+  "n_duplicate_ids": 0,
+  "n_duplicate_texts": 0,
+  "n_emotions": 171,
+  "n_topics": 100,
+  "n_combinations": 17100,
+  "n_stories_le_50_tokens": 100
+}
+{
+ "mean": 111.07394736842106,
+ "std": 28.204041081840696,
+ "min": 36,
+ "p1": 64.0,
+ "p5": 74.0,
+ "p25": 92.0,
+ "median": 106.0,
+ "p75": 125.0,
+ "p95": 165.0,
+ "p99": 204.0,
+ "max": 305
+}
+audit done -> /work/emotion-research/results/00_audit
+EXIT=0

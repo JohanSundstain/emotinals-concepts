@@ -1,0 +1,84 @@
+2026-11-16 10:32:41,948 INFO corpus: loaded tokenizer from /app/model (vocab 151643)
+2026-11-16 10:32:45,267 INFO corpus: wikipedia shard 00 rg 00: 1000 articles
+2026-11-16 10:32:47,748 INFO corpus: wikipedia shard 03 rg 00: 1000 articles
+2026-11-16 10:32:49,747 INFO corpus: wikipedia shard 06 rg 00: 1000 articles
+2026-11-16 10:32:51,834 INFO corpus: wikipedia shard 09 rg 00: 1000 articles
+2026-11-16 10:32:54,132 INFO corpus: wikipedia shard 12 rg 00: 1000 articles
+2026-11-16 10:32:56,256 INFO corpus: wikipedia shard 15 rg 00: 1000 articles
+2026-11-16 10:32:58,305 INFO corpus: wikipedia shard 18 rg 00: 1000 articles
+2026-11-16 10:32:59,260 INFO corpus: neutral: scanned=500 accepted=466 pools={'technology': 70, 'nature': 77, 'geography': 247, 'procedure': 12}
+2026-11-16 10:33:00,086 INFO corpus: neutral: scanned=1000 accepted=922 pools={'technology': 141, 'nature': 145, 'geography': 499, 'procedure': 28}
+2026-11-16 10:33:00,963 INFO corpus: neutral: scanned=1500 accepted=1363 pools={'technology': 204, 'nature': 214, 'geography': 727, 'procedure': 52}
+2026-11-16 10:33:01,790 INFO corpus: neutral: scanned=2000 accepted=1818 pools={'technology': 277, 'nature': 281, 'geography': 968, 'procedure': 59}
+2026-11-16 10:33:02,663 INFO corpus: neutral: scanned=2500 accepted=2269 pools={'technology': 328, 'nature': 358, 'geography': 1218, 'procedure': 82}
+2026-11-16 10:33:03,529 INFO corpus: neutral: scanned=3000 accepted=2725 pools={'technology': 390, 'nature': 410, 'geography': 1487, 'procedure': 105}
+2026-11-16 10:33:05,455 INFO corpus: wikipedia shard 00 rg 46: 1000 articles
+2026-11-16 10:33:06,995 INFO corpus: wikipedia shard 00 rg 92: 623 articles
+2026-11-16 10:33:09,048 INFO corpus: wikipedia shard 03 rg 46: 1000 articles
+2026-11-16 10:33:10,478 INFO corpus: wikipedia shard 03 rg 92: 622 articles
+2026-11-16 10:33:12,250 INFO corpus: wikipedia shard 06 rg 46: 1000 articles
+2026-11-16 10:33:13,672 INFO corpus: wikipedia shard 06 rg 92: 622 articles
+2026-11-16 10:33:15,598 INFO corpus: wikipedia shard 09 rg 46: 1000 articles
+2026-11-16 10:33:17,180 INFO corpus: wikipedia shard 09 rg 92: 622 articles
+2026-11-16 10:33:23,264 INFO corpus: wikipedia shard 12 rg 46: 1000 articles
+2026-11-16 10:33:24,747 INFO corpus: wikipedia shard 12 rg 92: 622 articles
+2026-11-16 10:33:26,855 INFO corpus: wikipedia shard 15 rg 46: 1000 articles
+2026-11-16 10:33:28,396 INFO corpus: wikipedia shard 15 rg 92: 622 articles
+2026-11-16 10:33:30,460 INFO corpus: wikipedia shard 18 rg 46: 1000 articles
+2026-11-16 10:33:32,078 INFO corpus: wikipedia shard 18 rg 92: 622 articles
+2026-11-16 10:33:32,093 INFO prepare_corpora: neutral corpus: 2000 texts -> /work/emotion-research/data/neutral/neutral.jsonl
+2026-11-16 10:33:32,109 INFO prepare_corpora: command 'neutral' finished in 54.1s
+{
+  "n": 2000,
+  "tokens": {
+    "n": 2843,
+    "min": 60,
+    "max": 260,
+    "mean": 128.23,
+    "median": 120.0,
+    "std": 43.1,
+    "p05": 74.0,
+    "p25": 94.0,
+    "p75": 156.0,
+    "p95": 211.0,
+    "histogram_20": {
+      "60": 280,
+      "80": 613,
+      "100": 523,
+      "120": 421,
+      "140": 340,
+      "160": 269,
+      "180": 191,
+      "200": 100,
+      "220": 56,
+      "240": 48,
+      "260": 2
+    }
+  },
+  "counts": {
+    "geography": 1553,
+    "general": 343,
+    "nature": 433,
+    "technology": 406,
+    "procedure": 108
+  },
+  "articles_scanned": 3113,
+  "rejected_by_reason": {
+    "emotion_word": 2372,
+    "digits": 1100,
+    "many_quotes": 263,
+    "article_unusable": 367,
+    "many_parentheses": 97,
+    "table": 3,
+    "markup": 7,
+    "punctuation": 42,
+    "not_russian": 111,
+    "artifacts": 60,
+    "duplicate": 14,
+    "too_many_abbrev": 15,
+    "token_length": 1
+  },
+  "elapsed_seconds": 54.0
+}
+{"command": "neutral", "finished_at": "2026-11-16T10:33:32.109588+00:00", "elapsed_seconds": 54.06}
+EXIT=0

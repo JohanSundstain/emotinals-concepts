@@ -1,0 +1,42 @@
+# Model configuration — Qwen3-32B-FP8
+# All architectural parameters are read from the model config at runtime;
+# the values below are only *expected* values used for sanity checks.
+
+model:
+  id: "Qwen/Qwen3-32B-FP8"
+  name: "Qwen3-32B-FP8"
+  served_name: "qwen3-32b-fp8"
+  local_path: "/app/model"            # container path (host: /home/hifi5090/kopylovmatvey/Qwen3-32B-FP8)
+  path: "/app/model"                  # TZ-style alias; local_path takes precedence
+  revision_note: "local snapshot of Qwen/Qwen3-32B-FP8 (FP8 block-wise e4m3, 128x128)"
+  tokenizer: "same as model path"
+  precision:
+    weights: "float8_e4m3fn (block-wise, 128x128)"
+    compute_dtype: "bfloat16"
+    activations: "bfloat16"
+  load:
+    library: "transformers.AutoModelForCausalLM"
+    device_map: "auto"
+    max_memory:
+      "0": "29GiB"
+      "1": "29GiB"
+      "cpu": "40GiB"
+    attn_implementation: "sdpa"
+  expected_architecture:      # sanity-check only, taken from config.json
+    num_hidden_layers: 64
+    hidden_size: 5120
+    num_attention_heads: 64
+    num_key_value_heads: 8
+    head_dim: 128
+    vocab_size: 151936
+
+generation_defaults:
+  temperature: 0.8
+  top_p: 0.95
+  max_tokens: 512
+  seed: 42
+
+api:
+  # OpenAI-compatible endpoint used ONLY for corpus generation (not activations)
+  base_url: "http://127.0.0.1:8000/v1"
+  model: "qwen3-32b-fp8"

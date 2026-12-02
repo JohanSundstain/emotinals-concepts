@@ -1,0 +1,15 @@
+2026-11-16 10:35:24,563 INFO prepare_corpora: command 'neutral' finished in 0.0s
+{
+  "generated_at": "2026-11-16T10:35:24.562691+00:00",
+  "kind": "neutral fallback plan (prompt based)",
+  "path": "/work/emotion-research/data/neutral/neutral_plan.jsonl",
+  "n": 2000,
+  "n_requested": 2000,
+  "seed": 20260101,
+  "token_range": [
+    60,
+    260
+  ],
+  "note": "plan only; run with --generate (and a running API) to create neutral.jsonl"
+}
+{"command": "neutral", "finished_at": "2026-11-16T10:35:24.563073+00:00", "elapsed_seconds": 0.04}

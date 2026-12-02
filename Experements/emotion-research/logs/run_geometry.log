@@ -1,0 +1,14 @@
+[main] /usr/bin/python3 /work/emotion-research/scripts/05_geometry.py --out-dir /work/emotion-research/results/05_geometry --vectors /work/emotion-research/results/02_vectors/emotion_vectors.npz --debiased /work/emotion-research/results/03_debias/vectors_debiased.npz
+[05_geometry +   5.7s] loaded 171 emotions, 64 layers, hidden size 5120
+[05_geometry +   5.7s] sources: ['raw', 'debiased']
+[05_geometry +   5.7s] [raw] vectors (171, 64, 5120)
+[05_geometry +   5.8s] [raw] cosine stack (64, 171, 171)
+[05_geometry +  10.5s] [raw] main layer = 54 (max fresh k-means silhouette; fresh silhouette 0.1966, max over layers 0.1966)
+[05_geometry +  17.7s] [debiased] vectors (171, 64, 5120)
+[05_geometry +  17.8s] [debiased] cosine stack (64, 171, 171)
+[05_geometry +  22.5s] [debiased] main layer = 59 (max fresh k-means silhouette; fresh silhouette 0.1974, max over layers 0.1974)
+[05_geometry +  32.3s] wrote /work/emotion-research/results/05_geometry/summary.json
+[05_geometry +  32.3s] [raw] main layer 54, k=10 silhouette=0.197 (best k=2, elbow k=9); most structured layer 54 (silhouette 0.197); within-between family cosine +0.5713, kNN purity 0.574; synonym cos 0.834 vs random -0.093
+[05_geometry +  32.3s] [debiased] main layer 59, k=10 silhouette=0.197 (best k=2, elbow k=8); most structured layer 59 (silhouette 0.197); within-between family cosine +0.5715, kNN purity 0.577; synonym cos 0.834 vs random -0.086
+[05_geometry +  32.3s] figures: 40
+[main] geometry finished in 0.6 min

@@ -1,0 +1,9 @@
+[05_geometry +   2.9s] loaded 171 emotions, 64 layers, hidden size 5120
+[05_geometry +   2.9s] sources: ['raw']
+[05_geometry +   2.9s] [raw] vectors (171, 64, 5120)
+[05_geometry +   3.0s] [raw] cosine stack (64, 171, 171)
+[05_geometry +   7.9s] [raw] main layer = 54 (max fresh k-means silhouette; fresh silhouette 0.1966, max over layers 0.1966)
+[05_geometry +  17.7s] wrote /work/emotion-research/results/05_geometry/summary.json
+[05_geometry +  17.7s] [raw] main layer 54, k=10 silhouette=0.197 (best k=2, elbow k=9); most structured layer 54 (silhouette 0.197); within-between family cosine +0.5713, kNN purity 0.574; synonym cos 0.834 vs random -0.093
+[05_geometry +  17.7s] figures: 20
+EXIT=0

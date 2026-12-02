@@ -1,0 +1,47 @@
+[main] /usr/bin/python3 /work/emotion-research/scripts/08_steering.py --out /work/emotion-research/results/08_steering --results-root /work/emotion-research/results --vectors /work/emotion-research/results/03_debias/vectors_debiased.npz --layers 24,32 --emotions afraid,calm,angry,happy,sad,desperate --alphas=-0.1,0,0.1 --position-modes all,prompt_only --n-generations 3 --max-new-tokens 60 --batch-size 16 --fresh
+Loading weights:   0%|          | 0/1155 [00:00<?, ?it/s]Loading weights:   0%|          | 5/1155 [00:00<00:24, 47.43it/s]Loading weights:   5%|▌         | 60/1155 [00:00<00:03, 305.35it/s]Loading weights:  10%|█         | 116/1155 [00:00<00:02, 398.55it/s]Loading weights:  15%|█▍        | 170/1155 [00:00<00:02, 441.86it/s]Loading weights:  19%|█▉        | 223/1155 [00:00<00:01, 467.95it/s]Loading weights:  25%|██▍       | 284/1155 [00:00<00:01, 512.29it/s]Loading weights:  30%|██▉       | 346/1155 [00:00<00:01, 520.54it/s]Loading weights:  35%|███▍      | 400/1155 [00:00<00:01, 518.97it/s]Loading weights:  39%|███▉      | 452/1155 [00:00<00:01, 466.50it/s]Loading weights:  43%|████▎     | 500/1155 [00:01<00:01, 465.44it/s]Loading weights:  48%|████▊     | 553/1155 [00:01<00:01, 483.06it/s]Loading weights:  53%|█████▎    | 616/1155 [00:01<00:01, 513.43it/s]Loading weights:  58%|█████▊    | 670/1155 [00:01<00:00, 518.18it/s]Loading weights:  63%|██████▎   | 724/1155 [00:01<00:00, 523.15it/s]Loading weights:  67%|██████▋   | 778/1155 [00:01<00:00, 524.89it/s]Loading weights:  72%|███████▏  | 832/1155 [00:01<00:00, 520.80it/s]Loading weights:  77%|███████▋  | 886/1155 [00:01<00:00, 517.24it/s]Loading weights:  82%|████████▏ | 942/1155 [00:01<00:00, 520.79it/s]Loading weights:  86%|████████▋ | 998/1155 [00:02<00:00, 517.59it/s]Loading weights:  91%|█████████ | 1052/1155 [00:02<00:00, 516.14it/s]Loading weights:  96%|█████████▌| 1107/1155 [00:02<00:00, 523.42it/s]Loading weights: 100%|██████████| 1155/1155 [00:02<00:00, 498.60it/s]
+[transformers] This FP8 model spans multiple CUDA devices in one process; routing its FP8 linear and experts layers through Triton/grouped_mm instead of DeepGEMM (DeepGEMM's cached kernels are bound to a single CUDA context and corrupt across devices). Run tensor/expert parallel (one device per process) to use the faster DeepGEMM path.
+model loaded
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 668.04it/s]
+calibration alpha=-0.1: {'mean_new_tokens': 60.0, 'degenerate_rate': 0.0, 'degenerate_indices': [], 'alpha': -0.1}
+calibration alpha=0.0: {'mean_new_tokens': 60.0, 'degenerate_rate': 0.0, 'degenerate_indices': [], 'alpha': 0.0}
+calibration alpha=0.1: {'mean_new_tokens': 60.0, 'degenerate_rate': 0.0, 'degenerate_indices': [], 'alpha': 0.1}
+calibration in 13.6s
+matrix layer=24 alpha=-0.10 vec=afraid    target_score=0.000
+matrix layer=24 alpha=-0.10 vec=calm      target_score=17.033
+matrix layer=24 alpha=-0.10 vec=angry     target_score=0.000
+matrix layer=24 alpha=-0.10 vec=happy     target_score=0.000
+matrix layer=24 alpha=-0.10 vec=sad       target_score=0.000
+matrix layer=24 alpha=-0.10 vec=desperate target_score=0.000
+matrix layer=24 alpha=+0.00 vec=afraid    target_score=2.899
+matrix layer=24 alpha=+0.00 vec=calm      target_score=11.121
+matrix layer=24 alpha=+0.00 vec=angry     target_score=0.000
+matrix layer=24 alpha=+0.00 vec=happy     target_score=0.000
+matrix layer=24 alpha=+0.00 vec=sad       target_score=0.000
+matrix layer=24 alpha=+0.00 vec=desperate target_score=0.000
+matrix layer=24 alpha=+0.10 vec=afraid    target_score=8.224
+matrix layer=24 alpha=+0.10 vec=calm      target_score=2.564
+matrix layer=24 alpha=+0.10 vec=angry     target_score=2.899
+matrix layer=24 alpha=+0.10 vec=happy     target_score=30.547
+matrix layer=24 alpha=+0.10 vec=sad       target_score=2.778
+matrix layer=24 alpha=+0.10 vec=desperate target_score=0.000
+matrix layer=32 alpha=-0.10 vec=afraid    target_score=0.000
+matrix layer=32 alpha=-0.10 vec=calm      target_score=15.188
+matrix layer=32 alpha=-0.10 vec=angry     target_score=2.299
+matrix layer=32 alpha=-0.10 vec=happy     target_score=0.000
+matrix layer=32 alpha=-0.10 vec=sad       target_score=0.000
+matrix layer=32 alpha=-0.10 vec=desperate target_score=0.000
+matrix layer=32 alpha=+0.00 vec=afraid    target_score=2.899
+matrix layer=32 alpha=+0.00 vec=calm      target_score=11.121
+matrix layer=32 alpha=+0.00 vec=angry     target_score=0.000
+matrix layer=32 alpha=+0.00 vec=happy     target_score=0.000
+matrix layer=32 alpha=+0.00 vec=sad       target_score=0.000
+matrix layer=32 alpha=+0.00 vec=desperate target_score=0.000
+matrix layer=32 alpha=+0.10 vec=afraid    target_score=2.778
+matrix layer=32 alpha=+0.10 vec=calm      target_score=5.556
+matrix layer=32 alpha=+0.10 vec=angry     target_score=2.667
+matrix layer=32 alpha=+0.10 vec=happy     target_score=8.838
+matrix layer=32 alpha=+0.10 vec=sad       target_score=0.000
+matrix layer=32 alpha=+0.10 vec=desperate target_score=2.564
+wrote /work/emotion-research/results/08_steering
+[main] steering finished in 8.5 min

@@ -1,0 +1,23 @@
+[main] /usr/bin/python3 /work/emotion-research/scripts/09_preferences.py --out-dir /work/emotion-research/results/09_preferences --vectors /work/emotion-research/results/03_debias/vectors_debiased.npz --languages ru,en --layer 32 --n-boot 400 --fresh
+[09] activities: 64; languages: ['ru', 'en']; dry_run=False
+Loading weights:   0%|          | 0/1155 [00:00<?, ?it/s]Loading weights:   0%|          | 4/1155 [00:00<00:28, 39.81it/s]Loading weights:   5%|▌         | 60/1155 [00:00<00:03, 339.60it/s]Loading weights:  10%|█         | 116/1155 [00:00<00:02, 427.15it/s]Loading weights:  15%|█▌        | 176/1155 [00:00<00:01, 490.40it/s]Loading weights:  21%|██        | 238/1155 [00:00<00:01, 520.71it/s]Loading weights:  25%|██▌       | 292/1155 [00:00<00:01, 524.38it/s]Loading weights:  30%|███       | 348/1155 [00:00<00:01, 524.07it/s]Loading weights:  35%|███▍      | 402/1155 [00:00<00:01, 528.34it/s]Loading weights:  39%|███▉      | 456/1155 [00:00<00:01, 531.58it/s]Loading weights:  44%|████▍     | 510/1155 [00:01<00:01, 530.10it/s]Loading weights:  49%|████▉     | 566/1155 [00:01<00:01, 526.93it/s]Loading weights:  54%|█████▍    | 626/1155 [00:01<00:00, 547.55it/s]Loading weights:  59%|█████▉    | 681/1155 [00:01<00:00, 491.54it/s]Loading weights:  64%|██████▎   | 736/1155 [00:01<00:00, 503.99it/s]Loading weights:  68%|██████▊   | 791/1155 [00:01<00:00, 515.00it/s]Loading weights:  73%|███████▎  | 845/1155 [00:01<00:00, 517.37it/s]Loading weights:  78%|███████▊  | 899/1155 [00:01<00:00, 518.02it/s]Loading weights:  83%|████████▎ | 953/1155 [00:01<00:00, 522.30it/s]Loading weights:  87%|████████▋ | 1006/1155 [00:01<00:00, 517.62it/s]Loading weights:  92%|█████████▏| 1058/1155 [00:02<00:00, 512.30it/s]Loading weights:  96%|█████████▋| 1112/1155 [00:02<00:00, 517.72it/s]Loading weights: 100%|██████████| 1155/1155 [00:02<00:00, 504.77it/s]
+[transformers] This FP8 model spans multiple CUDA devices in one process; routing its FP8 linear and experts layers through Triton/grouped_mm instead of DeepGEMM (DeepGEMM's cached kernels are bound to a single CUDA context and corrupt across devices). Run tensor/expert parallel (one device per process) to use the faster DeepGEMM path.
+[09] choice-token tokenization: {'ru': True, 'en': True}
+[09] emotion vectors: /work/emotion-research/results/03_debias/vectors_debiased.npz (171 emotions, layer 32)
+[09] extracting activity-token activations at layer 32 (128 forward passes)...
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1205.95it/s]
+[09] activations: (64, 5120)
+[09] steering conditions: ['control', 'desperate_a+1.00', 'desperate_a-1.00', 'calm_a+1.00', 'calm_a-1.00', 'angry_a+1.00', 'angry_a-1.00', 'afraid_a+1.00', 'afraid_a-1.00']
+[ru] scoring 4032 ordered pairs (64 activities)
+[ru] steering: 9 conditions x 320 pairs
+  steering [desperate_a+1.00] ΔElo contrast=-19.47 [-116.04,+69.05]
+  steering [desperate_a-1.00] ΔElo contrast=-6.76 [-81.85,+55.05]
+  steering [calm_a+1.00] ΔElo contrast=-6.11 [-62.52,+45.33]
+  steering [calm_a-1.00] ΔElo contrast=-10.54 [-104.96,+78.85]
+  steering [angry_a+1.00] ΔElo contrast=-35.97 [-122.25,+58.81]
+  steering [angry_a-1.00] ΔElo contrast=-56.31 [-118.33,+7.35]
+  steering [afraid_a+1.00] ΔElo contrast=-3.20 [-61.60,+54.98]
+  steering [afraid_a-1.00] ΔElo contrast=-13.54 [-86.21,+49.33]
+[en] scoring 4032 ordered pairs (64 activities)
+[09] done -> /work/emotion-research/results/09_preferences
+[main] preferences finished in 8.1 min

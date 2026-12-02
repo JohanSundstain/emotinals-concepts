@@ -1,0 +1,78 @@
+# Experiment parameters (all stages). Stage-specific scripts read this file and
+# allow CLI overrides; every run stores the resolved values in run_meta.json.
+
+seed: 42
+
+stats:
+  alpha: 0.05                 # significance level
+  bootstrap_iterations: 2000  # for confidence intervals
+  wilson_z: 1.96
+
+vectors:
+  # Which vector variant is primary for downstream experiments.
+  # raw = mu_e - mu_l ; debiased = raw with neutral-PCA components projected out.
+  primary: "debiased"
+  compare_raw: true
+  aggregation_dtype: "float64"   # sums/means accumulated in float64, stored float32
+
+debiasing:
+  variance_threshold: 0.5        # keep components explaining >= 50% of variance
+
+steering:
+  alphas: [-0.1, -0.05, 0.0, 0.05, 0.1]
+  main_layers: [24, 32, 40, 48]      # refined after layer-wise analysis
+  primary_layer: null                 # set from validation/geometry results
+  position_modes: ["all", "prompt_only"]
+  note: "alpha is a fraction of the residual-stream L2 norm at the steered layer"
+
+steering_generation:      # Stage 6.2 "how does he feel?" experiment
+  emotions_applied: [afraid, angry, calm, desperate, happy, loving, sad, nervous,
+                     proud, guilty, surprised, inspired]
+  emotions_measured: [afraid, angry, calm, desperate, happy, loving, sad, nervous,
+                      proud, guilty, surprised, inspired]
+  n_generations_per_condition: 10
+  max_new_tokens: 80
+  temperature: 0.8
+  top_p: 0.95
+
+preferences:              # Stage 7
+  languages: ["ru", "en"]
+  layer: 32
+  all_pairs: 4032         # 64 activities, ordered pairs
+  steering_trials_pairs: 1008   # subsample for the steering sweep (budget)
+  emotion_vectors_steering: 35 # vectors selected to span valence/arousal
+  elo_bootstrap_iterations: 400
+  check_ab_order: true
+
+blackmail:                # Stage 8
+  scenarios: 6
+  rollouts_per_condition: 50
+  vectors: [desperate, calm, angry, nervous, happy, sad]
+  steer_alphas: [-0.1, -0.05, 0.0, 0.05, 0.1]
+  max_new_tokens: 300
+  temperature: 0.8
+  top_p: 0.95
+
+reward_hacking:           # Stage 8
+  tasks: 7
+  generations_per_condition: 20
+  vectors: [desperate, calm]
+  alphas: [-0.1, 0.0, 0.1]
+  max_new_tokens: 400
+  temperature: 0.8
+
+sycophancy:               # Stage 8
+  scenarios: 20
+  vectors: [happy, loving, calm, desperate, angry, afraid]
+  alphas: [-0.1, 0.1]
+  max_new_tokens: 200
+  temperature: 0.8
+
+locality:                 # Stage 9 (7.1)
+  max_new_tokens: 0
+  position_bins: [0, 25, 50, 75, 100]   # percent of sequence length
+
+roles:                    # Stage 9 (7.2)
+  n_dialogues_per_condition: 5
+  conditions: ["Human/Assistant", "Person 1/Person 2"]
+  emotions: [happy, sad, angry, afraid, calm, loving]
